@@ -3,11 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="build-version" content="01.00w">
+  <meta name="build-version" content="01.01w">
   <meta name="template-id" content="sais-aut-7f3e9b2d">
-  <title>CHANGE THIS PROJECT TITLE TEMPLATE</title>
+  <meta name="description" content="PFC Associates — D.C. Police &amp; Fire Clinic. Occupational and preventive medical services for the District's police officers and firefighters.">
+  <title>PFC Associates | D.C. Police &amp; Fire Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; }
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+      color: #2c2c2c; background: #fdfcfa; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #1a4b7a; text-decoration: none; transition: color 0.2s; }
+    a:hover { color: #c0392b; }
+
+    /* ─── SPLASH (template infra) ─── */
     .splash {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       z-index: 10000; display: none; align-items: center; justify-content: center;
@@ -31,42 +47,920 @@
     #version-indicator .dot.found    { background: #66bb6a; }
     #version-indicator .dot.error    { background: #ef5350; }
     @keyframes pulse { from { opacity: 1; } to { opacity: 0.4; } }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1, h2, h3, h4 { font-family: 'Merriweather', Georgia, serif; color: #1a2a3a; line-height: 1.3; }
+    h2 { font-size: 2rem; margin-bottom: 0.5em; }
+    h3 { font-size: 1.35rem; margin-bottom: 0.4em; }
+    p { margin-bottom: 1em; }
+
+    /* ─── SKIP LINK (accessibility) ─── */
+    .skip-link {
+      position: absolute; top: -100px; left: 0; background: #1a4b7a; color: #fff;
+      padding: 8px 16px; z-index: 20000; font-size: 0.9rem;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ─── NAV ─── */
+    .site-nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 5000;
+      background: rgba(255,255,255,0.97); border-bottom: 1px solid #e0ddd8;
+      backdrop-filter: blur(6px);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 68px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Merriweather', serif; font-weight: 900;
+      font-size: 1.15rem; color: #1a2a3a; letter-spacing: -0.02em;
+    }
+    .nav-brand img { width: 44px; height: 44px; border-radius: 6px; }
+    .nav-links { display: flex; gap: 8px; list-style: none; }
+    .nav-links a {
+      padding: 8px 16px; border-radius: 6px; font-weight: 600;
+      font-size: 0.92rem; color: #3a3a3a; letter-spacing: 0.01em;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: #eef3f8; color: #1a4b7a; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px; background: #333;
+      margin: 5px 0; transition: 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 92vh; display: flex;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 120px 24px 80px; overflow: hidden;
+      background: linear-gradient(165deg, #0d1b2a 0%, #1b3a5c 40%, #1a4b7a 100%);
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: url('images/hero-bg.jpg') center/cover no-repeat;
+      opacity: 0.15; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero-badge {
+      display: inline-block; padding: 6px 18px; border-radius: 20px;
+      background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8);
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem); color: #fff;
+      margin-bottom: 20px; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: #f0c040; }
+    .hero-sub {
+      font-size: 1.2rem; color: rgba(255,255,255,0.78);
+      max-width: 600px; margin: 0 auto 36px; line-height: 1.7;
+    }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 8px; font-weight: 700;
+      font-size: 0.95rem; letter-spacing: 0.01em; border: none;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .btn-primary { background: #c0392b; color: #fff; }
+    .btn-primary:hover { background: #a93226; color: #fff; }
+    .btn-outline {
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover { border-color: #fff; color: #fff; }
+
+    /* ─── SECTIONS ─── */
+    .section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: #c0392b; margin-bottom: 8px;
+    }
+    .section-intro { font-size: 1.1rem; color: #555; max-width: 680px; margin-bottom: 48px; }
+    .bg-warm { background: #f7f4ef; }
+
+    /* ─── ABOUT GRID ─── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-img {
+      border-radius: 12px; overflow: hidden; position: relative;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+    .about-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .about-img-placeholder {
+      width: 100%; aspect-ratio: 4/3; background: #ddd;
+      display: flex; align-items: center; justify-content: center;
+      color: #888; font-size: 0.9rem; font-style: italic;
+    }
+    .about-text blockquote {
+      border-left: 4px solid #c0392b; padding: 16px 20px;
+      background: rgba(192,57,43,0.04); border-radius: 0 8px 8px 0;
+      font-style: italic; color: #444; margin: 24px 0;
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px; padding: 56px 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Merriweather', serif; font-size: 2.6rem;
+      font-weight: 900; color: #1a4b7a; line-height: 1;
+    }
+    .stat-label { font-size: 0.9rem; color: #777; margin-top: 6px; }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .service-card {
+      background: #fff; border-radius: 12px; padding: 32px 28px;
+      border: 1px solid #eae7e2; transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-3px);
+    }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 10px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .si-blue { background: #e8f0fe; }
+    .si-red { background: #fde8e8; }
+    .si-green { background: #e6f5ea; }
+    .si-purple { background: #efe6f7; }
+    .si-amber { background: #fef5e0; }
+    .si-teal { background: #e0f5f0; }
+    .service-card h3 { font-size: 1.15rem; }
+    .service-card p { color: #666; font-size: 0.95rem; margin-bottom: 0; }
+
+    /* ─── MISSION BANNER ─── */
+    .mission-banner {
+      background: linear-gradient(135deg, #0d1b2a, #1a4b7a);
+      color: #fff; padding: 72px 24px; text-align: center;
+    }
+    .mission-banner .section-inner { max-width: 850px; }
+    .mission-banner h2 { color: #f0c040; font-size: 1.6rem; margin-bottom: 24px; }
+    .mission-text {
+      font-size: 1.15rem; line-height: 1.9; color: rgba(255,255,255,0.85);
+    }
+
+    /* ─── POLICIES ─── */
+    .policies-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .policy-card {
+      background: #fff; border-radius: 12px; padding: 32px;
+      border: 1px solid #eae7e2;
+    }
+    .policy-card h3 { display: flex; align-items: center; gap: 10px; }
+    .policy-card ul {
+      list-style: none; padding: 0; margin-top: 16px;
+    }
+    .policy-card li {
+      padding: 8px 0; border-bottom: 1px solid #f0ede8; color: #555;
+      font-size: 0.95rem; padding-left: 20px; position: relative;
+    }
+    .policy-card li::before {
+      content: ''; position: absolute; left: 0; top: 16px;
+      width: 6px; height: 6px; border-radius: 50%; background: #c0392b;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-list { max-width: 800px; }
+    .faq-item {
+      border-bottom: 1px solid #eae7e2; padding: 0;
+    }
+    .faq-question {
+      width: 100%; background: none; border: none; text-align: left;
+      padding: 20px 40px 20px 0; font-size: 1.05rem; font-weight: 600;
+      color: #1a2a3a; cursor: pointer; position: relative;
+      font-family: 'Source Sans 3', sans-serif; line-height: 1.5;
+    }
+    .faq-question::after {
+      content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      font-size: 1.5rem; color: #999; transition: transform 0.3s;
+    }
+    .faq-item.open .faq-question::after { content: '\2212'; color: #c0392b; }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+      padding: 0 0; color: #555; font-size: 0.95rem; line-height: 1.8;
+    }
+    .faq-item.open .faq-answer { max-height: 800px; padding: 0 0 20px; }
+    .faq-answer strong { color: #333; }
+    .faq-answer .location-block {
+      background: #f7f4ef; padding: 14px 18px; border-radius: 8px;
+      margin: 10px 0; border-left: 3px solid #1a4b7a;
+    }
+    .faq-answer .location-block p { margin: 2px 0; font-size: 0.9rem; }
+
+    /* ─── QUICK LINKS ─── */
+    .links-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .link-card {
+      display: flex; align-items: center; gap: 14px;
+      background: #fff; padding: 20px 24px; border-radius: 10px;
+      border: 1px solid #eae7e2; transition: box-shadow 0.2s;
+    }
+    .link-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .link-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .link-card span { font-weight: 600; color: #1a2a3a; font-size: 0.95rem; }
+
+    /* ─── BULLETIN ─── */
+    .bulletin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .newsletter-preview {
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1); border: 1px solid #eae7e2;
+    }
+    .newsletter-placeholder {
+      width: 100%; aspect-ratio: 8.5/11; background: #e8e4df;
+      display: flex; align-items: center; justify-content: center;
+      color: #888; font-style: italic;
+    }
+
+    /* ─── MEMORIAL ─── */
+    .memorial {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff; padding: 72px 24px; text-align: center;
+    }
+    .memorial .section-inner { max-width: 700px; }
+    .memorial-portrait {
+      width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 24px;
+      border: 4px solid rgba(255,255,255,0.2); overflow: hidden;
+    }
+    .memorial-portrait-placeholder {
+      width: 100%; height: 100%; background: #3a3a5e;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); font-size: 0.75rem; font-style: italic;
+    }
+    .memorial h2 { color: #fff; font-size: 1.5rem; margin-bottom: 4px; }
+    .memorial .memorial-title { color: rgba(255,255,255,0.6); font-size: 0.95rem; margin-bottom: 20px; }
+    .memorial .memorial-text { color: rgba(255,255,255,0.75); line-height: 1.8; }
+    .memorial .memorial-plaque {
+      display: inline-block; margin-top: 24px; padding: 12px 28px;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+      font-family: 'Merriweather', serif; font-style: italic;
+      color: rgba(255,255,255,0.6); font-size: 0.9rem;
+    }
+
+    /* ─── CONTACT/HOURS ─── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .hours-card, .crisis-card {
+      background: #fff; border-radius: 12px; padding: 32px;
+      border: 1px solid #eae7e2;
+    }
+    .hours-card h3, .crisis-card h3 { margin-bottom: 16px; }
+    .hours-row {
+      display: flex; justify-content: space-between; padding: 10px 0;
+      border-bottom: 1px solid #f0ede8; font-size: 0.95rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-weight: 600; color: #333; }
+    .hours-time { color: #666; }
+    .crisis-card {
+      background: linear-gradient(135deg, #fef5f5, #fff);
+      border-color: #f5c6c6;
+    }
+    .crisis-number {
+      font-family: 'Merriweather', serif; font-size: 1.8rem;
+      font-weight: 900; color: #c0392b; margin: 12px 0;
+    }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background: #0d1b2a; color: rgba(255,255,255,0.6);
+      padding: 48px 24px 32px; text-align: center;
+    }
+    .footer-tagline {
+      font-family: 'Merriweather', serif; font-size: 1rem;
+      color: rgba(255,255,255,0.4); letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .footer-logo { width: 60px; margin: 0 auto 16px; opacity: 0.5; }
+    .footer-logo-placeholder {
+      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 16px;
+      background: rgba(255,255,255,0.08); display: flex; align-items: center;
+      justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.65rem;
+    }
+    .footer-nav { display: flex; gap: 24px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .footer-nav a { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+    .footer-nav a:hover { color: #fff; }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    /* ─── SCROLL-TO-TOP ─── */
+    .scroll-top {
+      position: fixed; bottom: 32px; right: 32px; z-index: 4000;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #1a4b7a; color: #fff; border: none; cursor: pointer;
+      font-size: 1.2rem; display: none; align-items: center;
+      justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: opacity 0.3s, transform 0.2s;
+    }
+    .scroll-top:hover { transform: scale(1.1); }
+    .scroll-top.visible { display: flex; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid, .policies-grid, .bulletin-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-grid { gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 68px; left: 0; width: 100%; background: #fff;
+        border-bottom: 1px solid #e0ddd8; padding: 16px 24px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+      .hero { min-height: 80vh; padding: 100px 20px 60px; }
+      .hero h1 { font-size: 2rem; }
+      .section { padding: 56px 20px; }
+      h2 { font-size: 1.6rem; }
+      .stats-bar { gap: 24px; padding: 40px 20px; }
+      .stat-number { font-size: 2rem; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
+  <!-- Splash (template infra) -->
   <div id="splash-green" class="splash"><div class="splash-title">Website Ready</div><img id="splash-logo" src="" alt=""></div>
 
-  <!-- YOUR PAGE CONTENT HERE -->
+  <!-- Skip link (accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <!-- PLACEHOLDER: Replace src with PFC logo -->
+        <img src="images/pfc-logo.png" alt="PFC Associates Logo">
+        <span>PFC Associates</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a href="#hero" role="menuitem" class="active">Home</a></li>
+        <li role="none"><a href="#services" role="menuitem">Services</a></li>
+        <li role="none"><a href="#faq" role="menuitem">FAQ</a></li>
+        <li role="none"><a href="#links" role="menuitem">Links</a></li>
+        <li role="none"><a href="#bulletin" role="menuitem">Bulletin</a></li>
+        <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero" id="hero">
+    <!-- PLACEHOLDER: Replace images/hero-bg.jpg with a hero background photo (e.g. D.C. skyline, firehouse, etc.) -->
+    <div class="hero-content fade-up">
+      <div class="hero-badge">Serving D.C. Since Day One</div>
+      <h1>Protecting Those Who <span>Protect&nbsp;Us</span></h1>
+      <p class="hero-sub">
+        The Police &amp; Fire Clinic provides occupational and preventive medical services
+        to the District of Columbia's police officers and firefighters &mdash; because the
+        people who keep our city safe deserve care that&rsquo;s just as dedicated.
+      </p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary">Our Services</a>
+        <a href="#faq" class="btn btn-outline">Common Questions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ STATS ═══════════════════ -->
+  <div class="stats-bar fade-up">
+    <div class="stat-item">
+      <div class="stat-number">6,000+</div>
+      <div class="stat-label">Officers &amp; Firefighters Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Hospital Partners</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">16hrs</div>
+      <div class="stat-label">Daily Clinic Access</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Crisis Support Available</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ ABOUT ═══════════════════ -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-img fade-up">
+          <!-- PLACEHOLDER: Replace with a photo of the clinic, staff, or D.C. first responders -->
+          <div class="about-img-placeholder">[Clinic or first responders photo]</div>
+        </div>
+        <div class="about-text fade-up">
+          <div class="section-label">Who We Are</div>
+          <h2>A Partnership Built on Purpose</h2>
+          <p>
+            PFC Associates, a joint venture of Providence Hospital and the Washington
+            Hospital Center, initiated a unique privatization project with the government
+            of the District of Columbia.
+          </p>
+          <p>
+            Our partnership improves the quality of medical services available to D.C.&rsquo;s
+            first responders, increases public safety workforce productivity, and delivers
+            meaningful cost savings for the city.
+          </p>
+          <blockquote>
+            &ldquo;The Police &amp; Fire Clinic provides occupational and preventive medical
+            services to the District&rsquo;s more than 6,000 police officers and firefighters.&rdquo;
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SERVICES ═══════════════════ -->
+  <section class="section bg-warm" id="services">
+    <div class="section-inner">
+      <div class="section-label fade-up">What We Do</div>
+      <h2 class="fade-up">Services</h2>
+      <p class="section-intro fade-up">
+        From routine physicals to emergency triage, our clinic is staffed and equipped
+        to keep D.C.&rsquo;s first responders healthy, ready, and on the job.
+      </p>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-icon si-blue">&#x1F3E5;</div>
+          <h3>Occupational Medicine</h3>
+          <p>Comprehensive medical evaluations, fitness-for-duty assessments, and return-to-work clearances tailored to the demands of law enforcement and firefighting.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon si-red">&#x1FA7A;</div>
+          <h3>Preventive Health</h3>
+          <p>Annual physicals, immunizations, health screenings, and wellness programs designed to catch problems early and keep officers and firefighters at peak readiness.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon si-green">&#x1F9E0;</div>
+          <h3>Behavioral Health</h3>
+          <p>Confidential psychological evaluations, counseling, critical incident stress debriefings, and ongoing mental health support through licensed professionals.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon si-purple">&#x1F9D1;&#x200D;&#x2695;&#xFE0F;</div>
+          <h3>Physical Therapy</h3>
+          <p>On-site rehabilitation services to help members recover from injuries and return to full duty. Individualized treatment plans from licensed physical therapists.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon si-amber">&#x1F4CB;</div>
+          <h3>Applicant Processing</h3>
+          <p>Medical and psychological evaluations for police and fire department applicants, managed by designated RN Case Managers who guide candidates through every step.</p>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon si-teal">&#x1F4F7;</div>
+          <h3>Radiology &amp; Diagnostics</h3>
+          <p>On-site X-ray services and MRI coordination. Speak with our radiology technician to obtain copies of imaging films and records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MISSION ═══════════════════ -->
+  <section class="mission-banner">
+    <div class="section-inner fade-up">
+      <h2>Our Mission</h2>
+      <p class="mission-text">
+        PFC Associates, LLC, will develop and practice innovative approaches to appraising,
+        initiating, maintaining, and restoring the physical, psychological, and emotional
+        health of Police Officers, Firefighters, and other members covered in the District
+        of Columbia whom we serve.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ POLICIES ═══════════════════ -->
+  <section class="section" id="policies">
+    <div class="section-inner">
+      <div class="section-label fade-up">Our Standards</div>
+      <h2 class="fade-up">Confidentiality &amp; Ethics</h2>
+      <p class="section-intro fade-up">
+        Your trust matters to us. Everything we do is grounded in strict professional
+        standards and legal protections.
+      </p>
+      <div class="policies-grid">
+        <div class="policy-card fade-up">
+          <h3>&#x1F512; Confidentiality Policy</h3>
+          <p style="color:#555; font-size:0.95rem;">
+            All medical information is handled in full compliance with established standards:
+          </p>
+          <ul>
+            <li>District Personnel Manual guidelines</li>
+            <li>American College of Occupational &amp; Environmental Medicine (ACOEM) standards</li>
+            <li>HIPAA privacy protections</li>
+            <li>Strict access controls on medical records</li>
+          </ul>
+        </div>
+        <div class="policy-card fade-up">
+          <h3>&#x2696;&#xFE0F; Ethical Guidelines</h3>
+          <p style="color:#555; font-size:0.95rem;">
+            Our behavioral health professionals adhere to the highest ethical standards:
+          </p>
+          <ul>
+            <li>American Psychological Association (APA) ethical principles</li>
+            <li>D.C. Mental Health Information Act</li>
+            <li>International Association of Chiefs of Police (IACP) guidelines</li>
+            <li>Licensed professional standards of conduct</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FAQ ═══════════════════ -->
+  <section class="section bg-warm" id="faq">
+    <div class="section-inner">
+      <div class="section-label fade-up">Common Questions</div>
+      <h2 class="fade-up">Frequently Asked Questions</h2>
+      <p class="section-intro fade-up">
+        If you don&rsquo;t find your answer here, reach out to your liaison or call us directly.
+      </p>
+      <div class="faq-list">
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">What are the clinic&rsquo;s hours of operation?</button>
+          <div class="faq-answer" role="region">
+            <p>The Police and Fire Clinic is open <strong>0700 &ndash; 2300 hours (7:00 AM &ndash; 11:00 PM), Monday through Friday</strong>. The clinic is closed on major holidays.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">Where do I go if I&rsquo;m sick or injured on duty outside clinic hours?</button>
+          <div class="faq-answer" role="region">
+            <p>For <strong>serious cases</strong>, report to the MedStar Washington Hospital Center or MedStar Georgetown University Hospital Emergency Room.</p>
+            <p>For <strong>less serious issues</strong>, visit one of these urgent care locations:</p>
+            <div class="location-block">
+              <p><strong>MedStar Prompt Care &mdash; Adams Morgan</strong></p>
+              <p>1805 Columbia Road N.W. &bull; (202) 797-4960</p>
+              <p>8 AM &ndash; 8 PM, every day including weekends &amp; holidays</p>
+            </div>
+            <div class="location-block">
+              <p><strong>MedStar Prompt Care &mdash; Capitol Hill</strong></p>
+              <p>228 7th Street S.E. &bull; (202) 698-0795</p>
+              <p>8 AM &ndash; 8 PM, every day including weekends &amp; holidays</p>
+            </div>
+            <div class="location-block">
+              <p><strong>Providence Urgent Care</strong></p>
+              <p>11500 Varnum Street N.E. &bull; (202) 854-7001</p>
+              <p>Mon&ndash;Fri 8 AM &ndash; 10 PM &bull; Sat&ndash;Sun 8 AM &ndash; 3 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">What if I&rsquo;m in a mental health crisis?</button>
+          <div class="faq-answer" role="region">
+            <p>If you or someone you know is in crisis, <strong>call the 988 Suicide &amp; Crisis Lifeline</strong> (call or text <strong>988</strong>) for free, confidential support available 24 hours a day, 7 days a week.</p>
+            <p>You should also contact your mental health professionals at PFC and inform the people around you so they can support you.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">Can I use my own private doctor?</button>
+          <div class="faq-answer" role="region">
+            <p><strong>PFC will not cover any expenses for an outside specialist that we do not refer.</strong> Additionally, your private insurance may deny reimbursement if the visit is related to a worker&rsquo;s compensation matter. Always coordinate with PFC before seeking outside medical care for duty-related conditions.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">What should I wear to physical therapy?</button>
+          <div class="faq-answer" role="region">
+            <p>The therapist must be able to access the injured area. We recommend:</p>
+            <p>&bull; <strong>Lower body injuries:</strong> Loose-fitting sweats or athletic pants<br>
+            &bull; <strong>Shoulder injuries:</strong> Sleeveless shirts or tank tops<br>
+            &bull; <strong>Footwear:</strong> Supportive athletic shoes (no flip-flops or sandals)</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">What should I know about MRI appointments?</button>
+          <div class="faq-answer" role="region">
+            <p><strong>An MRI uses a powerful magnet.</strong> Wear regular clothing without any metal &mdash; no jewelry, hairpins, belts with metal buckles, or clothing with metal fasteners. Officers must secure their weapons before the appointment.</p>
+            <p><strong>Important:</strong> If the patient requires sedation, they will need a ride to and from the MRI appointment. Do not drive yourself.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">How do I get copies of my X-rays or MRI films?</button>
+          <div class="faq-answer" role="region">
+            <p>Speak directly with the radiology technician at PFC. They can arrange copies of your imaging studies.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">How do I request my medical records?</button>
+          <div class="faq-answer" role="region">
+            <p>Complete and submit a medical records release form including your:</p>
+            <p>&bull; Full name and date of birth<br>
+            &bull; Specific records being requested<br>
+            &bull; Dates of service<br>
+            &bull; Signature</p>
+            <p>Submit via mail, fax, or in person. <strong>Please allow 3&ndash;5 business days</strong> after receipt of request.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">Is COVID-19 testing available?</button>
+          <div class="faq-answer" role="region">
+            <p>PFC provides COVID-19 testing for members <strong>every Monday, Wednesday, and Friday starting at 9:30 AM</strong>, for both symptomatic and asymptomatic members. Registration is required through your liaison.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">How do I reschedule an appointment?</button>
+          <div class="faq-answer" role="region">
+            <p>Contact your liaison or your provider at PFC directly to reschedule.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">What should I bring to my appointment?</button>
+          <div class="faq-answer" role="region">
+            <p>Bring your <strong>photo ID</strong>, any relevant <strong>medical records</strong>, and any <strong>MRI or X-ray films</strong> related to your visit.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">How are outside specialist appointments handled?</button>
+          <div class="faq-answer" role="region">
+            <p>PFC initiates all outside specialist appointments on your behalf and will notify you once the appointment is scheduled. Do not schedule outside appointments on your own &mdash; always go through PFC.</p>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up">
+          <button class="faq-question" aria-expanded="false">What should applicants know about processing?</button>
+          <div class="faq-answer" role="region">
+            <p>Applicants have designated <strong>RN Case Managers</strong> who will contact you regarding your medical evaluation procedures, required tests, and scheduling. Your case manager is your primary point of contact throughout the application process.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ LINKS ═══════════════════ -->
+  <section class="section" id="links">
+    <div class="section-inner">
+      <div class="section-label fade-up">Resources</div>
+      <h2 class="fade-up">Quick Links</h2>
+      <p class="section-intro fade-up">
+        Helpful resources for D.C. police officers, firefighters, and their families.
+      </p>
+      <div class="links-grid">
+        <a href="https://www.medstarhealth.org" target="_blank" rel="noopener" class="link-card fade-up">
+          <div class="link-icon si-blue">&#x1F3E5;</div>
+          <span>MedStar Health</span>
+        </a>
+        <a href="https://mpdc.dc.gov" target="_blank" rel="noopener" class="link-card fade-up">
+          <div class="link-icon si-blue">&#x1F6E1;&#xFE0F;</div>
+          <span>D.C. Metropolitan Police</span>
+        </a>
+        <a href="https://fems.dc.gov" target="_blank" rel="noopener" class="link-card fade-up">
+          <div class="link-icon si-red">&#x1F692;</div>
+          <span>D.C. Fire &amp; EMS</span>
+        </a>
+        <a href="https://988lifeline.org" target="_blank" rel="noopener" class="link-card fade-up">
+          <div class="link-icon si-green">&#x1F4DE;</div>
+          <span>988 Suicide &amp; Crisis Lifeline</span>
+        </a>
+        <a href="https://www.dc.gov" target="_blank" rel="noopener" class="link-card fade-up">
+          <div class="link-icon si-purple">&#x1F3DB;&#xFE0F;</div>
+          <span>DC.gov</span>
+        </a>
+        <a href="https://www.opm.gov" target="_blank" rel="noopener" class="link-card fade-up">
+          <div class="link-icon si-amber">&#x1F4C4;</div>
+          <span>Office of Personnel Management</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ BULLETIN ═══════════════════ -->
+  <section class="section bg-warm" id="bulletin">
+    <div class="section-inner">
+      <div class="section-label fade-up">Latest Updates</div>
+      <h2 class="fade-up">Clinic Bulletin</h2>
+      <div class="bulletin-grid">
+        <div class="fade-up">
+          <div class="newsletter-preview">
+            <!-- PLACEHOLDER: Replace with latest monthly newsletter image -->
+            <div class="newsletter-placeholder">[Monthly Newsletter Image]</div>
+          </div>
+        </div>
+        <div class="fade-up">
+          <h3>Stay Informed</h3>
+          <p>
+            Check back here for the latest clinic news, health tips, schedule changes,
+            and important announcements for D.C.&rsquo;s first responders.
+          </p>
+          <p>
+            Past bulletins and newsletters are distributed through your department liaison.
+            Contact them directly if you need a copy of a previous issue.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+            <!-- PLACEHOLDER: Replace these with actual bulletin/newsletter images -->
+            <div style="width:120px; height:90px; background:#ddd; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#888; font-size:0.7rem; font-style:italic;">[Bulletin 1]</div>
+            <div style="width:120px; height:90px; background:#ddd; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#888; font-size:0.7rem; font-style:italic;">[Bulletin 2]</div>
+            <div style="width:120px; height:90px; background:#ddd; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#888; font-size:0.7rem; font-style:italic;">[Bulletin 3]</div>
+            <div style="width:120px; height:90px; background:#ddd; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#888; font-size:0.7rem; font-style:italic;">[Bulletin 4]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MEMORIAL ═══════════════════ -->
+  <section class="memorial">
+    <div class="section-inner fade-up">
+      <div class="memorial-portrait">
+        <!-- PLACEHOLDER: Replace with photo of Dr. Brownlee -->
+        <div class="memorial-portrait-placeholder">[Photo]</div>
+      </div>
+      <p style="color:rgba(255,255,255,0.4); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px;">In Loving Memory</p>
+      <h2>Dr. Taunya Brownlee, M.D.</h2>
+      <p class="memorial-title">Associate Medical Director</p>
+      <p class="memorial-text">
+        Dr. Brownlee served as Associate Medical Director of PFC Associates, dedicating
+        her career to the health and well-being of the District&rsquo;s first responders.
+        Her compassion, professionalism, and unwavering commitment touched the lives of
+        everyone who walked through our doors.
+      </p>
+      <div class="memorial-plaque">
+        Taunya Brownlee, MD Conference Room &mdash; Dedicated August 2016<br>
+        &ldquo;In grateful appreciation for her dedicated service.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CONTACT / HOURS ═══════════════════ -->
+  <section class="section" id="contact">
+    <div class="section-inner">
+      <div class="section-label fade-up">Get in Touch</div>
+      <h2 class="fade-up">Hours &amp; Emergency Info</h2>
+      <div class="contact-grid">
+        <div class="hours-card fade-up">
+          <h3>&#x1F553; Clinic Hours</h3>
+          <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">7:00 AM &ndash; 11:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">7:00 AM &ndash; 11:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">7:00 AM &ndash; 11:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">7:00 AM &ndash; 11:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">7:00 AM &ndash; 11:00 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Sat &ndash; Sun</span><span class="hours-time">Closed</span></div>
+          <div class="hours-row"><span class="hours-day">Major Holidays</span><span class="hours-time">Closed</span></div>
+        </div>
+        <div class="crisis-card fade-up">
+          <h3>&#x1F6A8; Crisis Resources</h3>
+          <p style="color:#555;">If you or a colleague is in crisis, help is available right now.</p>
+          <div class="crisis-number">988</div>
+          <p style="color:#555; font-size:0.95rem;">
+            <strong>Suicide &amp; Crisis Lifeline</strong><br>
+            Call or text 988 &mdash; available 24/7, free &amp; confidential.
+          </p>
+          <p style="color:#555; font-size:0.9rem; margin-top:16px;">
+            For duty-related emergencies outside clinic hours, report to <strong>MedStar Washington Hospital Center</strong> or <strong>MedStar Georgetown University Hospital</strong> Emergency Room.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-logo-placeholder">[Logo]</div>
+    <div class="footer-tagline">Protecting and Serving Those Who Protect and Serve Us</div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#hero">Home</a>
+      <a href="#services">Services</a>
+      <a href="#faq">FAQ</a>
+      <a href="#links">Links</a>
+      <a href="#bulletin">Bulletin</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="footer-copy">&copy; PFC Associates, LLC / D.C. Police &amp; Fire Clinic. All rights reserved.</p>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" aria-label="Scroll to top" id="scrollTopBtn">&#x2191;</button>
 
   <script>
     /* tpl:7f3e9b2d */ // ── CONFIG ──────────────────────────────────────────────────────────
-    // Logo shown on the green "Website Ready" splash screen
     var DEVELOPER_LOGO_URL = 'https://www.shadowaisolutions.com/SAIS%20Logo.png';
     var YOUR_ORG_LOGO_URL = 'https://logoipsum.com/logoipsum-avatar.png';
     var LOGO_URL = DEVELOPER_LOGO_URL;
-
-    // Auto-refresh: set to false to disable build-version polling
     var AUTO_REFRESH = true;
-
-    // Show/hide: set to false to hide the website version indicator
     var SHOW_WEB_VERSION = true;
     // ────────────────────────────────────────────────────────────────────
 
-    // Set splash logo from config variable
     document.getElementById('splash-logo').src = LOGO_URL;
 
-    // Clear stale audio-unlocked flag on non-reload navigations (e.g. Chrome "Duplicate Tab")
+    // ── MOBILE NAV TOGGLE ──
+    var navToggle = document.querySelector('.nav-toggle');
+    var navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+    });
+    // Close mobile nav on link click
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── ACTIVE NAV HIGHLIGHT ON SCROLL ──
+    var sections = document.querySelectorAll('section[id], .hero');
+    var navAnchors = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', function() {
+      var scrollY = window.scrollY + 120;
+      sections.forEach(function(section) {
+        if (section.offsetTop <= scrollY && section.offsetTop + section.offsetHeight > scrollY) {
+          var id = section.getAttribute('id');
+          navAnchors.forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { passive: true });
+
+    // ── FAQ ACCORDION ──
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = btn.parentElement;
+        var isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item.open').forEach(function(el) {
+          el.classList.remove('open');
+          el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        // Toggle current
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ── SCROLL TO TOP ──
+    var scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', function() {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ── FADE-IN ON SCROLL ──
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+
+    // ── AUDIO CONTEXT (template infra) ──
     var _navEntries = performance.getEntriesByType('navigation');
     var _navType = _navEntries.length ? _navEntries[0].type : 'navigate';
-    if (_navType !== 'reload') {
-      sessionStorage.removeItem('audio-unlocked');
-    }
+    if (_navType !== 'reload') { sessionStorage.removeItem('audio-unlocked'); }
 
-    // AudioContext for sound playback — created at load to probe browser audio policy
     var _audioCtx = null;
     try { _audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
     if (_audioCtx) _audioCtx.onstatechange = function() { updateAudioStatus(); };
-    // Attempt auto-resume — browsers allow it if a prior gesture exists for this origin
     var _resumePromise = null;
     if (_audioCtx && _audioCtx.state === 'suspended') _resumePromise = _audioCtx.resume().catch(function() {});
 
@@ -74,16 +968,12 @@
       var el = document.getElementById('audio-status');
       if (!el) return;
       if (_audioCtx && _audioCtx.state === 'running') {
-        el.textContent = '\u{1F50A}';
-        el.title = 'Sound ready';
+        el.textContent = '\u{1F50A}'; el.title = 'Sound ready';
         sessionStorage.setItem('audio-unlocked', '1');
       } else if (sessionStorage.getItem('audio-unlocked')) {
-        // Audio was unlocked before — a click will restore it instantly
-        el.textContent = '\u{1F50A}';
-        el.title = 'Sound ready';
+        el.textContent = '\u{1F50A}'; el.title = 'Sound ready';
       } else {
-        el.textContent = '\u{1F507}';
-        el.title = 'Sound muted - click page to enable';
+        el.textContent = '\u{1F507}'; el.title = 'Sound muted - click page to enable';
       }
     }
 
@@ -111,7 +1001,6 @@
       } catch(e) {}
     }
 
-    // Pre-load sound file from same-origin into localStorage
     function cacheSound(url, key) {
       if (localStorage.getItem(key)) return;
       fetch(url).then(function(res) { return res.blob(); }).then(function(blob) {
@@ -122,13 +1011,11 @@
     }
     cacheSound('sounds/Website_Ready_Voice_1.mp3', 'web-sound-data');
 
-    // Show splash + play sound on update-triggered reloads
     var _soundPlayed = false;
     if (sessionStorage.getItem('web-pending-sound')) {
       sessionStorage.removeItem('web-pending-sound');
       if (navigator.vibrate) navigator.vibrate(200);
       var splash = document.getElementById('splash-green');
-      // Play sound only if AudioContext is running (or becomes running via auto-resume)
       if (_audioCtx && !_soundPlayed) {
         _soundPlayed = true;
         var _playNow = function() {
@@ -136,12 +1023,8 @@
           if (soundData) { playSoundFromDataUrl(soundData); }
           else { var a = new Audio('sounds/Website_Ready_Voice_1.mp3'); a.play().catch(function() {}); }
         };
-        if (_audioCtx.state === 'running') {
-          _playNow();
-        } else if (_resumePromise) {
-          // Chain onto the resume promise so playback fires as soon as resume completes
-          _resumePromise.then(function() { if (_audioCtx.state === 'running') _playNow(); });
-        }
+        if (_audioCtx.state === 'running') { _playNow(); }
+        else if (_resumePromise) { _resumePromise.then(function() { if (_audioCtx.state === 'running') _playNow(); }); }
       }
       if (splash) {
         splash.style.display = 'flex';
@@ -152,28 +1035,23 @@
       }
     }
 
-    // Auto-refresh: poll version.txt every 10s for build-version changes
+    // ── AUTO-REFRESH (template infra) ──
     (function() {
       var POLL_INTERVAL = 10000;
       var currentVersion = (document.querySelector('meta[name="build-version"]') || {}).content;
       if (!currentVersion) return;
       if (!AUTO_REFRESH) return;
-
       var indicator = document.createElement('div');
       indicator.id = 'version-indicator';
       indicator.innerHTML = '<span class="dot"></span><span class="label">v' + currentVersion + '</span><span id="audio-status"></span>';
       if (SHOW_WEB_VERSION) document.body.appendChild(indicator);
       updateAudioStatus();
-      // Catch the case where onstatechange fired before the element existed
       if (_resumePromise) _resumePromise.then(function() { updateAudioStatus(); });
       var dot = indicator.querySelector('.dot');
-
-      // Resolve <page-name>-version.txt URL relative to the current page
       var basePath = window.location.href.split('?')[0];
       var pageName = basePath.substring(basePath.lastIndexOf('/') + 1).replace('.html', '');
       if (!pageName) pageName = 'index';
       var versionUrl = basePath.substring(0, basePath.lastIndexOf('/') + 1) + pageName + '.version.txt';
-
       function checkForUpdate() {
         dot.className = 'dot checking';
         fetch(versionUrl + '?_cb=' + Date.now(), { cache: 'no-store' })
@@ -199,7 +1077,7 @@
       setTimeout(checkForUpdate, POLL_INTERVAL);
     })();
 
-    // Screen Wake Lock — keep screen on while page is visible
+    // ── WAKE LOCK (template infra) ──
     var _wakeLock = null;
     async function requestWakeLock() {
       try {
@@ -217,24 +1095,3 @@
 </body>
 </html>
 <!-- Developed by: ShadowAISolutions -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
